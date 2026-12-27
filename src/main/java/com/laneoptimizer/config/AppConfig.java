@@ -5,6 +5,9 @@ import com.laneoptimizer.optimizer.LaneOptimizer;
 import com.laneoptimizer.optimizer.LocalSearchStrategy;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import javax.sql.DataSource;
 
 /**
  * Spring application configuration registering optimizer beans.
@@ -25,6 +28,11 @@ public class AppConfig {
     @Bean
     public LaneOptimizer laneOptimizer(ExhaustiveStrategy exhaustiveStrategy, LocalSearchStrategy localSearchStrategy) {
         return new LaneOptimizer(exhaustiveStrategy, localSearchStrategy);
+    }
+
+    @Bean
+    public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        return new JdbcTemplate(dataSource);
     }
 
     @Bean
